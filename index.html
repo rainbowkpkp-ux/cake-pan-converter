@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>圓形烤模配方換算</title>
+    <meta
+      name="description"
+      content="用烤模直徑與高度計算圓形烤模配方倍率，並快速換算食材用量。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Cake pan converter</p>
+          <h1 id="page-title">圓形烤模配方換算</h1>
+          <p class="intro">
+            輸入食譜原本的烤模尺寸與你的烤模尺寸，算出配方要乘上的倍率。
+          </p>
+        </div>
+        <div class="formula" aria-label="換算公式">
+          <span>A =</span>
+          <strong>你的直徑² x 高度</strong>
+          <span>÷</span>
+          <strong>食譜直徑² x 高度</strong>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="calculator-title">
+        <div class="section-title">
+          <h2 id="calculator-title">尺寸</h2>
+          <div class="unit-note">吋或公分都可以，只要前後一致</div>
+        </div>
+
+        <form class="grid" id="converter-form">
+          <fieldset>
+            <legend>食譜烤模</legend>
+            <label>
+              <span>直徑</span>
+              <input id="recipe-diameter" inputmode="decimal" type="number" min="0" step="0.1" value="6" />
+            </label>
+            <label>
+              <span>高度</span>
+              <input id="recipe-height" inputmode="decimal" type="number" min="0" step="0.1" value="2" />
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>你的烤模</legend>
+            <label>
+              <span>直徑</span>
+              <input id="target-diameter" inputmode="decimal" type="number" min="0" step="0.1" value="8" />
+            </label>
+            <label>
+              <span>高度</span>
+              <input id="target-height" inputmode="decimal" type="number" min="0" step="0.1" value="2" />
+            </label>
+          </fieldset>
+        </form>
+
+        <div class="result" aria-live="polite">
+          <span>配方倍率</span>
+          <output id="factor">1.78</output>
+          <p id="result-summary">原配方的每個食材用量 x 1.78</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ingredients-title">
+        <div class="section-title">
+          <h2 id="ingredients-title">食材換算</h2>
+          <button type="button" id="add-row">新增食材</button>
+        </div>
+
+        <div class="ingredients" id="ingredients"></div>
+      </section>
+
+      <section class="panel compact" aria-labelledby="notes-title">
+        <h2 id="notes-title">備註</h2>
+        <ul>
+          <li>圓形烤模完整容積公式是半徑 x 半徑 x 3.14 x 高度。</li>
+          <li>兩邊都是圓形時，3.14 和半徑除以 2 會互相抵消，所以可直接用直徑平方計算。</li>
+          <li>如果高度相同，高度可維持相同數值；高度不同就務必一起換算。</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
